@@ -1,474 +1,1479 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modül 10 — TOBBCup'a Hazırız: Projemi Sunuyorum</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;font-family:'DM Sans',sans-serif}
-body{background:#0c0c0f;display:flex;flex-direction:column;color:#f0f0f5}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modül 10 — TOBBCup'a Hazırız: Projemi Sunuyorum</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
 
-/* ═══ STAGE MODE (SUNUM) ═══ */
-#stageMode{display:flex;flex-direction:column;height:100%}
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif
+    }
 
-.stage-header{
-  background:linear-gradient(90deg,#0a0a12,#121228,#0a0a12);
-  padding:8px 24px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid rgba(255,215,0,0.2);
-}
-.badge{background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.35);color:#ffd700;font-size:10px;font-weight:700;letter-spacing:2px;padding:3px 10px;border-radius:3px}
-.stage-title{font-family:'Fraunces',serif;font-size:16px;font-weight:900;color:#f0f0f5;letter-spacing:0.5px}
-.timer-display{display:flex;align-items:center;gap:8px}
-.timer-ring{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,215,0,0.3);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:#ffd700;position:relative}
-.timer-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.timer-ring circle{fill:none;stroke:#ffd700;stroke-width:3;stroke-dasharray:113;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
-.timer-label{font-size:11px;color:rgba(240,240,245,0.4)}
+    body {
+      background: #0c0c0f;
+      display: flex;
+      flex-direction: column;
+      color: #f0f0f5
+    }
 
-.stage-main{flex:1;display:grid;grid-template-columns:1fr 300px;overflow:hidden;min-height:0}
+    /* ═══ STAGE MODE (SUNUM) ═══ */
+    #stageMode {
+      display: flex;
+      flex-direction: column;
+      height: 100%
+    }
 
-/* SLIDE AREA */
-.slide-area{display:flex;flex-direction:column;overflow:hidden;padding:14px;gap:10px}
-.slide-nav{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.slide-nav-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#f0f0f5;padding:6px 14px;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;transition:all 0.2s}
-.slide-nav-btn:hover{background:rgba(255,215,0,0.12);border-color:rgba(255,215,0,0.3)}
-.slide-nav-btn:disabled{opacity:0.3;cursor:not-allowed}
-.slide-counter{font-family:'Fraunces',serif;font-size:13px;color:rgba(240,240,245,0.4);margin:0 4px}
-.slide-dots{display:flex;gap:5px;margin-left:8px}
-.sdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:all 0.2s}
-.sdot.active{background:#ffd700;width:20px;border-radius:4px}
-.sdot.done{background:rgba(255,215,0,0.4)}
+    .stage-header {
+      background: linear-gradient(90deg, #0a0a12, #121228, #0a0a12);
+      padding: 8px 24px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    }
 
-.slide-frame{
-  flex:1;
-  background:linear-gradient(145deg,#12122a,#0f0f22);
-  border:1px solid rgba(255,215,0,0.15);
-  border-radius:16px;
-  display:flex;flex-direction:column;
-  overflow:hidden;
-  min-height:0;
-  position:relative;
-}
+    .badge {
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: #ffd700;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      border-radius: 4px
+    }
 
-/* Individual slide designs */
-.slide{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;animation:slideIn 0.4s ease}
-.slide.active{display:flex}
-@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .stage-title {
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      font-weight: 900;
+      color: #f0f0f5;
+      letter-spacing: 0.5px
+    }
 
-.slide-num-badge{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,215,0,0.5);margin-bottom:10px}
-.slide-headline{font-family:'Fraunces',serif;font-size:clamp(22px,3.5vw,36px);font-weight:900;line-height:1.15;margin-bottom:10px}
-.hl-gold{color:#ffd700}
-.hl-blue{color:#60a5fa}
-.hl-green{color:#86efac}
-.slide-sub{font-size:14px;color:rgba(240,240,245,0.65);line-height:1.6;max-width:580px}
+    /* Yeni Buton Stilleri */
+    .icon-btn {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #ffd700;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
-.stat-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0}
-.stat-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 20px;min-width:110px;text-align:center}
-.stat-n{font-family:'Fraunces',serif;font-size:32px;font-weight:900;line-height:1}
-.stat-l{font-size:10px;color:rgba(240,240,245,0.4);margin-top:3px;letter-spacing:1px;text-transform:uppercase}
+    .icon-btn:hover {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: #ffd700;
+      color: #fff;
+      transform: translateY(-1px);
+    }
 
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px}
-.feat-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;text-align:left}
-.feat-icon{font-size:22px;margin-bottom:5px}
-.feat-title{font-size:13px;font-weight:700;color:#f0f0f5;margin-bottom:3px}
-.feat-desc{font-size:11px;color:rgba(240,240,245,0.55);line-height:1.4}
+    .timer-display {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
 
-.roadmap{display:flex;flex-direction:column;gap:8px;width:100%;max-width:500px;text-align:left}
-.rm-item{display:flex;align-items:flex-start;gap:12px;padding:10px;background:rgba(255,255,255,0.04);border-radius:8px;border-left:3px solid transparent}
-.rm-item.rm-done{border-left-color:#86efac}
-.rm-item.rm-now{border-left-color:#ffd700}
-.rm-item.rm-next{border-left-color:#60a5fa}
-.rm-icon{font-size:16px;flex-shrink:0;margin-top:1px}
-.rm-phase{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(240,240,245,0.4);margin-bottom:2px}
-.rm-text{font-size:12px;font-weight:600;color:#f0f0f5}
+    .timer-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 215, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffd700;
+      position: relative
+    }
 
-.ask-table{width:100%;max-width:500px;border-collapse:separate;border-spacing:0 5px}
-.ask-table tr td{padding:8px 14px;font-size:13px}
-.ask-table tr td:first-child{background:rgba(255,255,255,0.05);border-radius:6px 0 0 6px;font-weight:600;color:#ffd700;width:40%}
-.ask-table tr td:last-child{background:rgba(255,255,255,0.03);border-radius:0 6px 6px 0;color:rgba(240,240,245,0.8)}
+    .timer-ring svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg)
+    }
 
-.cta-big{font-family:'Fraunces',serif;font-size:clamp(28px,4vw,48px);font-weight:900;color:#ffd700;margin-bottom:10px;line-height:1.1}
-.contact-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.contact-chip{background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);color:#ffd700;padding:8px 18px;border-radius:30px;font-size:12px;font-weight:700}
+    .timer-ring circle {
+      fill: none;
+      stroke: #ffd700;
+      stroke-width: 3;
+      stroke-dasharray: 113;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1s linear
+    }
 
-/* slide decorative bg */
-.slide-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.slide-deco-circle{position:absolute;border-radius:50%;opacity:0.04}
-.slide>*{position:relative;z-index:1}
+    .timer-label {
+      font-size: 11px;
+      color: rgba(240, 240, 245, 0.4);
+      margin-bottom: 4px;
+    }
 
-/* JURY PANEL */
-.jury-panel{background:#0a0a12;border-left:1px solid rgba(255,215,0,0.12);display:flex;flex-direction:column;overflow:hidden}
-.jp-header{padding:10px 14px;background:rgba(255,215,0,0.06);border-bottom:1px solid rgba(255,215,0,0.12);font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,215,0,0.6);text-transform:uppercase;flex-shrink:0}
+    .stage-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      overflow: hidden;
+      min-height: 0
+    }
 
-.jury-members{padding:10px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
-.juror{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:8px 10px}
-.juror-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.juror-name{font-size:12px;font-weight:700;color:#f0f0f5}
-.juror-role{font-size:10px;color:rgba(240,240,245,0.4)}
-.juror-score{margin-left:auto;font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:#ffd700;min-width:28px;text-align:center}
+    /* SLIDE AREA */
+    .slide-area {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 14px;
+      gap: 10px
+    }
 
-.questions-box{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:0}
-.q-title{font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(240,240,245,0.3);text-transform:uppercase;margin-bottom:4px;flex-shrink:0;padding:0 2px}
+    .slide-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0
+    }
 
-.jury-q{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;overflow:hidden;animation:qIn 0.3s ease}
-@keyframes qIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.jq-question{padding:9px 11px;font-size:12px;color:rgba(240,240,245,0.8);line-height:1.4}
-.jq-from{font-size:10px;font-weight:700;color:rgba(255,215,0,0.7);padding:0 11px 5px}
-.jq-answer-btn{width:100%;background:rgba(255,215,0,0.08);border:none;border-top:1px solid rgba(255,255,255,0.06);color:#ffd700;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;padding:7px;cursor:pointer;transition:background 0.2s}
-.jq-answer-btn:hover{background:rgba(255,215,0,0.15)}
-.jq-answers{padding:8px 10px;background:rgba(0,0,0,0.2);display:none;flex-direction:column;gap:4px}
-.jq-ans-opt{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:7px 10px;font-size:11px;cursor:pointer;color:#f0f0f5;transition:all 0.2s;text-align:left;width:100%;font-family:'DM Sans',sans-serif}
-.jq-ans-opt:hover{background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.3)}
-.jq-ans-opt.correct{background:rgba(134,239,172,0.12);border-color:#86efac;color:#86efac}
-.jq-ans-opt.wrong{background:rgba(248,113,113,0.1);border-color:#f87171;color:#fca5a5}
+    .slide-nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f0f0f5;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s
+    }
 
-.total-score-wrap{padding:10px 14px;background:rgba(255,215,0,0.06);border-top:1px solid rgba(255,215,0,0.12);text-align:center;flex-shrink:0}
-.ts-big{font-family:'Fraunces',serif;font-size:34px;font-weight:900;color:#ffd700}
-.ts-lbl{font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(255,215,0,0.4);text-transform:uppercase}
+    .slide-nav-btn:hover {
+      background: rgba(255, 215, 0, 0.12);
+      border-color: rgba(255, 215, 0, 0.3)
+    }
 
-/* Applause effect */
-.applause{position:fixed;inset:0;z-index:999;pointer-events:none;display:none}
-.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:fall linear forwards}
-@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
-</style>
+    .slide-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed
+    }
+
+    .slide-counter {
+      font-family: 'Fraunces', serif;
+      font-size: 13px;
+      color: rgba(240, 240, 245, 0.4);
+      margin: 0 4px
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 5px;
+      margin-left: 8px
+    }
+
+    .sdot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.2s
+    }
+
+    .sdot.active {
+      background: #ffd700;
+      width: 20px;
+      border-radius: 4px
+    }
+
+    .sdot.done {
+      background: rgba(255, 215, 0, 0.4)
+    }
+
+    .slide-frame {
+      flex: 1;
+      background: linear-gradient(145deg, #12122a, #0f0f22);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Individual slide designs */
+    .slide {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      animation: slideIn 0.4s ease
+    }
+
+    .slide.active {
+      display: flex
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .slide-num-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 215, 0, 0.5);
+      margin-bottom: 10px
+    }
+
+    .slide-headline {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(22px, 3.5vw, 36px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 10px
+    }
+
+    .hl-gold {
+      color: #ffd700
+    }
+
+    .hl-blue {
+      color: #60a5fa
+    }
+
+    .hl-green {
+      color: #86efac
+    }
+
+    .slide-sub {
+      font-size: 14px;
+      color: rgba(240, 240, 245, 0.65);
+      line-height: 1.6;
+      max-width: 580px
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 14px 0
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 20px;
+      min-width: 110px;
+      text-align: center
+    }
+
+    .stat-n {
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1
+    }
+
+    .stat-l {
+      font-size: 10px;
+      color: rgba(240, 240, 245, 0.4);
+      margin-top: 3px;
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 560px
+    }
+
+    .feat-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left
+    }
+
+    .feat-icon {
+      font-size: 22px;
+      margin-bottom: 5px
+    }
+
+    .feat-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f0f0f5;
+      margin-bottom: 3px
+    }
+
+    .feat-desc {
+      font-size: 11px;
+      color: rgba(240, 240, 245, 0.55);
+      line-height: 1.4
+    }
+
+    .roadmap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 500px;
+      text-align: left
+    }
+
+    .rm-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      border-left: 3px solid transparent
+    }
+
+    .rm-item.rm-done {
+      border-left-color: #86efac
+    }
+
+    .rm-item.rm-now {
+      border-left-color: #ffd700
+    }
+
+    .rm-item.rm-next {
+      border-left-color: #60a5fa
+    }
+
+    .rm-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    .rm-phase {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(240, 240, 245, 0.4);
+      margin-bottom: 2px
+    }
+
+    .rm-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f0f0f5
+    }
+
+    .ask-table {
+      width: 100%;
+      max-width: 500px;
+      border-collapse: separate;
+      border-spacing: 0 5px
+    }
+
+    .ask-table tr td {
+      padding: 8px 14px;
+      font-size: 13px
+    }
+
+    .ask-table tr td:first-child {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 6px 0 0 6px;
+      font-weight: 600;
+      color: #ffd700;
+      width: 40%
+    }
+
+    .ask-table tr td:last-child {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 0 6px 6px 0;
+      color: rgba(240, 240, 245, 0.8)
+    }
+
+    .cta-big {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900;
+      color: #ffd700;
+      margin-bottom: 10px;
+      line-height: 1.1
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px
+    }
+
+    .contact-chip {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #ffd700;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    /* slide decorative bg */
+    .slide-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0
+    }
+
+    .slide-deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.04
+    }
+
+    .slide>* {
+      position: relative;
+      z-index: 1
+    }
+
+    /* JURY PANEL */
+    .jury-panel {
+      background: #0a0a12;
+      border-left: 1px solid rgba(255, 215, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    .jp-header {
+      padding: 10px 14px;
+      background: rgba(255, 215, 0, 0.06);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255, 215, 0, 0.6);
+      text-transform: uppercase;
+      flex-shrink: 0
+    }
+
+    .jury-members {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0
+    }
+
+    .juror {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 8px 10px
+    }
+
+    .juror-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0
+    }
+
+    .juror-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f0f0f5
+    }
+
+    .juror-role {
+      font-size: 10px;
+      color: rgba(240, 240, 245, 0.4)
+    }
+
+    .juror-score {
+      margin-left: auto;
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffd700;
+      min-width: 28px;
+      text-align: center
+    }
+
+    .questions-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0
+    }
+
+    .q-title {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(240, 240, 245, 0.3);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+      padding: 0 2px
+    }
+
+    .jury-q {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      animation: qIn 0.3s ease
+    }
+
+    @keyframes qIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .jq-question {
+      padding: 9px 11px;
+      font-size: 12px;
+      color: rgba(240, 240, 245, 0.8);
+      line-height: 1.4
+    }
+
+    .jq-from {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 215, 0, 0.7);
+      padding: 0 11px 5px
+    }
+
+    .jq-answer-btn {
+      width: 100%;
+      background: rgba(255, 215, 0, 0.08);
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #ffd700;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px;
+      cursor: pointer;
+      transition: background 0.2s
+    }
+
+    .jq-answer-btn:hover {
+      background: rgba(255, 215, 0, 0.15)
+    }
+
+    .jq-answers {
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.2);
+      display: none;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .jq-ans-opt {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      color: #f0f0f5;
+      transition: all 0.2s;
+      text-align: left;
+      width: 100%;
+      font-family: 'DM Sans', sans-serif
+    }
+
+    .jq-ans-opt:hover {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: rgba(255, 215, 0, 0.3)
+    }
+
+    .jq-ans-opt.correct {
+      background: rgba(134, 239, 172, 0.12);
+      border-color: #86efac;
+      color: #86efac
+    }
+
+    .jq-ans-opt.wrong {
+      background: rgba(248, 113, 113, 0.1);
+      border-color: #f87171;
+      color: #fca5a5
+    }
+
+    .total-score-wrap {
+      padding: 10px 14px;
+      background: rgba(255, 215, 0, 0.06);
+      border-top: 1px solid rgba(255, 215, 0, 0.12);
+      text-align: center;
+      flex-shrink: 0
+    }
+
+    .ts-big {
+      font-family: 'Fraunces', serif;
+      font-size: 34px;
+      font-weight: 900;
+      color: #ffd700
+    }
+
+    .ts-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255, 215, 0, 0.4);
+      text-transform: uppercase
+    }
+
+    /* MODALS */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 18, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s
+    }
+
+    .modal.show {
+      opacity: 1;
+      pointer-events: all
+    }
+
+    .modal-card {
+      background: linear-gradient(145deg, #12122a, #0f0f22);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 550px;
+      width: 90%;
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      color: #f0f0f5;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal.show .modal-card {
+      transform: scale(1)
+    }
+
+    .modal-title {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffd700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+    }
+
+    .info-section h3 {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffd700;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .info-step {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: flex-start
+    }
+
+    .step-icon {
+      font-size: 22px;
+      background: rgba(255, 215, 0, 0.1);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: rgba(240, 240, 245, 0.8);
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-item {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      color: #ffd700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .modal-btn {
+      background: linear-gradient(135deg, #ffd700, #f59e0b);
+      color: #1a0a00;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 14px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 8px;
+    }
+
+    .modal-btn:hover {
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .end-screen {
+      text-align: center;
+    }
+
+    .end-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .end-title {
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: #ffd700;
+    }
+
+    .end-desc {
+      font-size: 14px;
+      color: rgba(240, 240, 245, 0.7);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .secret-box {
+      background: rgba(255, 215, 0, 0.05);
+      border: 2px dashed #ffd700;
+      padding: 24px;
+      margin-bottom: 24px;
+      border-radius: 12px;
+    }
+
+    .secret-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffd700;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .secret-code {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 4px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    .fail-box {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      padding: 20px;
+      margin-bottom: 24px;
+      border-radius: 8px;
+    }
+
+    .fail-text {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: #fca5a5;
+    }
+
+    /* Applause effect */
+    .applause {
+      position: fixed;
+      inset: 0;
+      z-index: 1900;
+      pointer-events: none;
+      display: none
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: fall linear forwards
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1
+      }
+
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0
+      }
+    }
+
+    @keyframes iconBounce {
+      from {
+        transform: scale(0)rotate(-30deg)
+      }
+
+      to {
+        transform: scale(1)rotate(0)
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div id="stageMode">
-  <div class="stage-header">
-    <div style="display:flex;align-items:center;gap:12px">
-      <span class="badge">MODÜL 10</span>
-      <span class="stage-title">🎤 TOBBCup — Demo Günü Simülasyonu</span>
-    </div>
-    <div class="timer-display">
-      <div class="timer-ring">
-        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" id="timerCircle" style="stroke-dashoffset:0"/></svg>
-        <span id="timerText">3:00</span>
+  <div id="stageMode">
+    <div class="stage-header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="icon-btn" onclick="openModal('infoModal')">ℹ️ BİLGİ</button>
+        <span class="badge">MODÜL 10</span>
+        <span class="stage-title">🎤 TOBBCup — Demo Günü Simülasyonu</span>
       </div>
-      <div>
-        <div class="timer-label">SUNUM SÜRESİ</div>
-        <button style="font-size:10px;font-weight:700;background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.4);color:#ffd700;padding:3px 8px;border-radius:4px;cursor:pointer;font-family:'DM Sans',sans-serif" onclick="toggleTimer()" id="timerBtn">▶ Başlat</button>
+      <div class="timer-display">
+        <div class="timer-ring">
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="18" id="timerCircle" style="stroke-dashoffset:0" />
+          </svg>
+          <span id="timerText">3:00</span>
+        </div>
+        <div>
+          <div class="timer-label">SUNUM SÜRESİ</div>
+          <button
+            style="font-size:10px;font-weight:700;background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.4);color:#ffd700;padding:3px 8px;border-radius:4px;cursor:pointer;font-family:'DM Sans',sans-serif"
+            onclick="toggleTimer()" id="timerBtn">▶ Başlat</button>
+        </div>
+        <button class="icon-btn" id="fsBtn" onclick="toggleFullScreen()" style="margin-left:10px;">⛶ TAM
+          EKRAN</button>
+      </div>
+    </div>
+
+    <div class="stage-main">
+      <div class="slide-area">
+        <div class="slide-nav">
+          <button class="slide-nav-btn" id="btnPrev" onclick="changeSlide(-1)" disabled>← Geri</button>
+          <span class="slide-counter" id="slideCounter">1 / 6</span>
+          <button class="slide-nav-btn" id="btnNext" onclick="changeSlide(1)">İleri →</button>
+          <div class="slide-dots" id="slideDots"></div>
+        </div>
+
+        <div class="slide-frame">
+          <div class="slide active" id="slide-0">
+            <div class="slide-deco">
+              <div class="slide-deco-circle"
+                style="width:400px;height:400px;background:#ffd700;top:-150px;right:-100px"></div>
+              <div class="slide-deco-circle"
+                style="width:300px;height:300px;background:#60a5fa;bottom:-100px;left:-80px"></div>
+            </div>
+            <div class="slide-num-badge">AgriTech Startup — Demo Day 2025</div>
+            <div class="slide-headline">💧 <span class="hl-gold">AquaSmart</span><br>Tarımda Su
+              İsrafına<br><span class="hl-green">Son Verin</span></div>
+            <div class="slide-sub">AI destekli akıllı sulama asistanı. Çiftçilerin sensörsüz tahmin
+              yapmalarını sağlayan ilk Türkçe tarım yapay zekası.</div>
+            <div class="stat-row">
+              <div class="stat-box">
+                <div class="stat-n" style="color:#ffd700">%50</div>
+                <div class="stat-l">Su Tasarrufu</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-n" style="color:#86efac">3M+</div>
+                <div class="stat-l">Hedef Çiftçi</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-n" style="color:#60a5fa">₺8B</div>
+                <div class="stat-l">Pazar Büyüklüğü</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" id="slide-1">
+            <div class="slide-num-badge">Sorun Nedir?</div>
+            <div class="slide-headline">Türkiye her yıl<br><span class="hl-gold">45 milyar m³</span>
+              tarım<br>suyunu <span style="color:#f87171">israf ediyor</span></div>
+            <div class="slide-sub">Çiftçilerin %78'i sulama zamanlamasını sezgiyle yapıyor. IoT ve AI bu
+              boşluğu kapatabilir.</div>
+            <div class="feature-grid">
+              <div class="feat-card">
+                <div class="feat-icon">😰</div>
+                <div class="feat-title">Sezgisel Karar</div>
+                <div class="feat-desc">Sensör olmadan yanlış zamanlama = %40 su israfı</div>
+              </div>
+              <div class="feat-card">
+                <div class="feat-icon">💸</div>
+                <div class="feat-title">Ekonomik Kayıp</div>
+                <div class="feat-desc">Yıllık dönüm başına 800₺ gereksiz su maliyeti</div>
+              </div>
+              <div class="feat-card">
+                <div class="feat-icon">🌍</div>
+                <div class="feat-title">İklim Krizi</div>
+                <div class="feat-desc">2040'ta Türkiye'nin güney havzaları su stresi altında</div>
+              </div>
+              <div class="feat-card">
+                <div class="feat-icon">📉</div>
+                <div class="feat-title">Verim Kaybı</div>
+                <div class="feat-desc">Yanlış sulama hem aşırı hem yetersizlikten verim düşürür</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" id="slide-2">
+            <div class="slide-num-badge">Çözümümüz</div>
+            <div class="slide-headline"><span class="hl-gold">AquaSmart</span> nasıl<br>çalışır?</div>
+            <div class="slide-sub">3 adımlı AI pipeline ile çiftçi günde 1 SMS alır: "Bugün sula / sulama"
+            </div>
+            <div class="feature-grid">
+              <div class="feat-card" style="border-color:rgba(255,215,0,0.3)">
+                <div class="feat-icon">📡</div>
+                <div class="feat-title">Veri Topla</div>
+                <div class="feat-desc">LoRa nem + sıcaklık sensörü, hava API, geçmiş veri</div>
+              </div>
+              <div class="feat-card" style="border-color:rgba(96,165,250,0.3)">
+                <div class="feat-icon">🤖</div>
+                <div class="feat-title">AI Analiz</div>
+                <div class="feat-desc">LSTM + karar ağacı → sulama zamanı ve miktarı hesapla</div>
+              </div>
+              <div class="feat-card" style="border-color:rgba(134,239,172,0.3)">
+                <div class="feat-icon">📱</div>
+                <div class="feat-title">Öneri Ver</div>
+                <div class="feat-desc">Türkçe SMS + uygulama bildirimi → anında karar desteği</div>
+              </div>
+              <div class="feat-card" style="border-color:rgba(248,113,113,0.3)">
+                <div class="feat-icon">📈</div>
+                <div class="feat-title">Öğren</div>
+                <div class="feat-desc">Her sezonda model güncellenir → tarla profiline özel hale gelir
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" id="slide-3">
+            <div class="slide-num-badge">Ne Kadar İlerledi?</div>
+            <div class="slide-headline">Pilot Program<br><span class="hl-green">Sonuçları</span></div>
+            <div class="stat-row">
+              <div class="stat-box">
+                <div class="stat-n" style="color:#86efac">47</div>
+                <div class="stat-l">Pilot Çiftçi</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-n" style="color:#ffd700">%38</div>
+                <div class="stat-l">Su Tasarrufu</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-n" style="color:#60a5fa">%94</div>
+                <div class="stat-l">Memnuniyet</div>
+              </div>
+            </div>
+            <div class="roadmap">
+              <div class="rm-item rm-done">
+                <div class="rm-icon">✅</div>
+                <div>
+                  <div class="rm-phase">Tamamlandı</div>
+                  <div class="rm-text">MVP geliştirme + 47 çiftçi pilot</div>
+                </div>
+              </div>
+              <div class="rm-item rm-now">
+                <div class="rm-icon">🔶</div>
+                <div>
+                  <div class="rm-phase">Şu An</div>
+                  <div class="rm-text">TOBBCup başvurusu + yatırımcı görüşmeleri</div>
+                </div>
+              </div>
+              <div class="rm-item rm-next">
+                <div class="rm-icon">🔷</div>
+                <div>
+                  <div class="rm-phase">6 Ay</div>
+                  <div class="rm-text">Konya + Eskişehir → 500 çiftçi genişleme</div>
+                </div>
+              </div>
+              <div class="rm-item rm-next">
+                <div class="rm-icon">🔷</div>
+                <div>
+                  <div class="rm-phase">12 Ay</div>
+                  <div class="rm-text">SaaS model + Orta Asya pazarı</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" id="slide-4">
+            <div class="slide-num-badge">Ne İstiyoruz?</div>
+            <div class="slide-headline">Yatırım &<br><span class="hl-gold">Destek Planı</span></div>
+            <table class="ask-table">
+              <tr>
+                <td>💰 Aranan Yatırım</td>
+                <td>1.200.000 ₺ (2 yıllık runway)</td>
+              </tr>
+              <tr>
+                <td>🎯 Hibe Hedefi</td>
+                <td>TÜBİTAK 1512 + TOBBCup Ödülü</td>
+              </tr>
+              <tr>
+                <td>👥 Ekip İhtiyacı</td>
+                <td>1 Tarım Mühendisi, 1 Backend Dev</td>
+              </tr>
+              <tr>
+                <td>🤝 Mentor</td>
+                <td>Tarım sektörü bağlantısı olan mentor</td>
+              </tr>
+              <tr>
+                <td>📈 18 Ay Hedef</td>
+                <td>500 ücretli kullanıcı + breakeven</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="slide" id="slide-5">
+            <div class="slide-deco">
+              <div class="slide-deco-circle"
+                style="width:500px;height:500px;background:#ffd700;top:-200px;left:50%;transform:translateX(-50%)">
+              </div>
+            </div>
+            <div class="cta-big">Her Damla<br>Önemlidir.</div>
+            <div class="slide-headline"><span class="hl-gold">AquaSmart</span> ile<br>geleceği <span
+                class="hl-green">birlikte inşa edelim</span></div>
+            <div class="contact-row">
+              <div class="contact-chip">📧 hello@aquasmart.ai</div>
+              <div class="contact-chip">🌐 aquasmart.ai</div>
+              <div class="contact-chip">📱 +90 555 000 00</div>
+            </div>
+            <div style="margin-top:16px">
+              <button
+                style="background:linear-gradient(135deg,#ffd700,#f59e0b);color:#1a0a00;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:800;border:none;padding:14px 36px;border-radius:30px;cursor:pointer;box-shadow:0 6px 24px rgba(255,215,0,0.3);transition:all 0.2s"
+                onclick="triggerApplause()">🎉 Sunumu Bitir!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="jury-panel">
+        <div class="jp-header">👨‍⚖️ Jüri Paneli</div>
+        <div class="jury-members">
+          <div class="juror">
+            <div class="juror-avatar" style="background:rgba(255,215,0,0.15)">👩‍💼</div>
+            <div>
+              <div class="juror-name">Prof. Ayşe Kaya</div>
+              <div class="juror-role">Tarım Ekonomisti</div>
+            </div>
+            <div class="juror-score" id="j1score">—</div>
+          </div>
+          <div class="juror">
+            <div class="juror-avatar" style="background:rgba(96,165,250,0.15)">👨‍💻</div>
+            <div>
+              <div class="juror-name">Emre Demir</div>
+              <div class="juror-role">Teknoloji Yatırımcısı</div>
+            </div>
+            <div class="juror-score" id="j2score">—</div>
+          </div>
+          <div class="juror">
+            <div class="juror-avatar" style="background:rgba(134,239,172,0.15)">👩‍🔬</div>
+            <div>
+              <div class="juror-name">Dr. Fatma Öz</div>
+              <div class="juror-role">AI Araştırmacısı</div>
+            </div>
+            <div class="juror-score" id="j3score">—</div>
+          </div>
+        </div>
+
+        <div class="questions-box">
+          <div class="q-title">❓ Jüri Soruları (Cevapla → Puan Kazan)</div>
+          <div id="questionsContainer"></div>
+        </div>
+
+        <div class="total-score-wrap">
+          <div class="ts-big" id="totalScore">0</div>
+          <div class="ts-lbl">/ 250 Puan</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="stage-main">
-    <!-- SLIDES -->
-    <div class="slide-area">
-      <div class="slide-nav">
-        <button class="slide-nav-btn" id="btnPrev" onclick="changeSlide(-1)" disabled>← Geri</button>
-        <span class="slide-counter" id="slideCounter">1 / 6</span>
-        <button class="slide-nav-btn" id="btnNext" onclick="changeSlide(1)">İleri →</button>
-        <div class="slide-dots" id="slideDots"></div>
-      </div>
+  <div class="applause" id="applauseEl"></div>
 
-      <div class="slide-frame">
-        <!-- SLIDE 1: COVER -->
-        <div class="slide active" id="slide-0">
-          <div class="slide-deco">
-            <div class="slide-deco-circle" style="width:400px;height:400px;background:#ffd700;top:-150px;right:-100px"></div>
-            <div class="slide-deco-circle" style="width:300px;height:300px;background:#60a5fa;bottom:-100px;left:-80px"></div>
-          </div>
-          <div class="slide-num-badge">AgriTech Startup — Demo Day 2025</div>
-          <div class="slide-headline">💧 <span class="hl-gold">AquaSmart</span><br>Tarımda Su İsrafına<br><span class="hl-green">Son Verin</span></div>
-          <div class="slide-sub">AI destekli akıllı sulama asistanı. Çiftçilerin sensörsüz tahmin yapmalarını sağlayan ilk Türkçe tarım yapay zekası.</div>
-          <div class="stat-row">
-            <div class="stat-box"><div class="stat-n" style="color:#ffd700">%50</div><div class="stat-l">Su Tasarrufu</div></div>
-            <div class="stat-box"><div class="stat-n" style="color:#86efac">3M+</div><div class="stat-l">Hedef Çiftçi</div></div>
-            <div class="stat-box"><div class="stat-n" style="color:#60a5fa">₺8B</div><div class="stat-l">Pazar Büyüklüğü</div></div>
-          </div>
+  <div class="modal" id="infoModal">
+    <div class="modal-card">
+      <div class="modal-title">ℹ️ SUNUM REHBERİ</div>
+
+      <div class="info-section">
+        <h3>NASIL OYNANIR?</h3>
+        <div class="info-step">
+          <div class="step-icon">🎤</div>
+          <div class="step-text"><strong>Sunumu Yap:</strong> İleri/Geri butonlarını kullanarak startup
+            projeni jüriye tanıt. Süreni (3:00) iyi kullan!</div>
         </div>
-
-        <!-- SLIDE 2: PROBLEM -->
-        <div class="slide" id="slide-1">
-          <div class="slide-num-badge">Sorun Nedir?</div>
-          <div class="slide-headline">Türkiye her yıl<br><span class="hl-gold">45 milyar m³</span> tarım<br>suyunu <span style="color:#f87171">israf ediyor</span></div>
-          <div class="slide-sub">Çiftçilerin %78'i sulama zamanlamasını sezgiyle yapıyor. IoT ve AI bu boşluğu kapatabilir.</div>
-          <div class="feature-grid">
-            <div class="feat-card"><div class="feat-icon">😰</div><div class="feat-title">Sezgisel Karar</div><div class="feat-desc">Sensör olmadan yanlış zamanlama = %40 su israfı</div></div>
-            <div class="feat-card"><div class="feat-icon">💸</div><div class="feat-title">Ekonomik Kayıp</div><div class="feat-desc">Yıllık dönüm başına 800₺ gereksiz su maliyeti</div></div>
-            <div class="feat-card"><div class="feat-icon">🌍</div><div class="feat-title">İklim Krizi</div><div class="feat-desc">2040'ta Türkiye'nin güney havzaları su stresi altında</div></div>
-            <div class="feat-card"><div class="feat-icon">📉</div><div class="feat-title">Verim Kaybı</div><div class="feat-desc">Yanlış sulama hem aşırı hem yetersizlikten verim düşürür</div></div>
-          </div>
+        <div class="info-step">
+          <div class="step-icon">💬</div>
+          <div class="step-text"><strong>Jüriyi İkna Et:</strong> Slaytları geçerken jüri üyeleri sağ taraftan
+            sana sorular soracak. En stratejik cevabı vererek yatırımcıların güvenini kazan.</div>
         </div>
-
-        <!-- SLIDE 3: SOLUTION -->
-        <div class="slide" id="slide-2">
-          <div class="slide-num-badge">Çözümümüz</div>
-          <div class="slide-headline"><span class="hl-gold">AquaSmart</span> nasıl<br>çalışır?</div>
-          <div class="slide-sub">3 adımlı AI pipeline ile çiftçi günde 1 SMS alır: "Bugün sula / sulama"</div>
-          <div class="feature-grid">
-            <div class="feat-card" style="border-color:rgba(255,215,0,0.3)"><div class="feat-icon">📡</div><div class="feat-title">Veri Topla</div><div class="feat-desc">LoRa nem + sıcaklık sensörü, hava API, geçmiş veri</div></div>
-            <div class="feat-card" style="border-color:rgba(96,165,250,0.3)"><div class="feat-icon">🤖</div><div class="feat-title">AI Analiz</div><div class="feat-desc">LSTM + karar ağacı → sulama zamanı ve miktarı hesapla</div></div>
-            <div class="feat-card" style="border-color:rgba(134,239,172,0.3)"><div class="feat-icon">📱</div><div class="feat-title">Öneri Ver</div><div class="feat-desc">Türkçe SMS + uygulama bildirimi → anında karar desteği</div></div>
-            <div class="feat-card" style="border-color:rgba(248,113,113,0.3)"><div class="feat-icon">📈</div><div class="feat-title">Öğren</div><div class="feat-desc">Her sezonda model güncellenir → tarla profiline özel hale gelir</div></div>
-          </div>
-        </div>
-
-        <!-- SLIDE 4: TRACTION -->
-        <div class="slide" id="slide-3">
-          <div class="slide-num-badge">Ne Kadar İlerledi?</div>
-          <div class="slide-headline">Pilot Program<br><span class="hl-green">Sonuçları</span></div>
-          <div class="stat-row">
-            <div class="stat-box"><div class="stat-n" style="color:#86efac">47</div><div class="stat-l">Pilot Çiftçi</div></div>
-            <div class="stat-box"><div class="stat-n" style="color:#ffd700">%38</div><div class="stat-l">Su Tasarrufu</div></div>
-            <div class="stat-box"><div class="stat-n" style="color:#60a5fa">%94</div><div class="stat-l">Memnuniyet</div></div>
-          </div>
-          <div class="roadmap">
-            <div class="rm-item rm-done"><div class="rm-icon">✅</div><div><div class="rm-phase">Tamamlandı</div><div class="rm-text">MVP geliştirme + 47 çiftçi pilot</div></div></div>
-            <div class="rm-item rm-now"><div class="rm-icon">🔶</div><div><div class="rm-phase">Şu An</div><div class="rm-text">TOBBCup başvurusu + yatırımcı görüşmeleri</div></div></div>
-            <div class="rm-item rm-next"><div class="rm-icon">🔷</div><div><div class="rm-phase">6 Ay</div><div class="rm-text">Konya + Eskişehir → 500 çiftçi genişleme</div></div></div>
-            <div class="rm-item rm-next"><div class="rm-icon">🔷</div><div><div class="rm-phase">12 Ay</div><div class="rm-text">SaaS model + Orta Asya pazarı</div></div></div>
-          </div>
-        </div>
-
-        <!-- SLIDE 5: ASK -->
-        <div class="slide" id="slide-4">
-          <div class="slide-num-badge">Ne İstiyoruz?</div>
-          <div class="slide-headline">Yatırım &<br><span class="hl-gold">Destek Planı</span></div>
-          <table class="ask-table">
-            <tr><td>💰 Aranan Yatırım</td><td>1.200.000 ₺ (2 yıllık runway)</td></tr>
-            <tr><td>🎯 Hibe Hedefi</td><td>TÜBİTAK 1512 + TOBBCup Ödülü</td></tr>
-            <tr><td>👥 Ekip İhtiyacı</td><td>1 Tarım Mühendisi, 1 Backend Dev</td></tr>
-            <tr><td>🤝 Mentor</td><td>Tarım sektörü bağlantısı olan mentor</td></tr>
-            <tr><td>📈 18 Ay Hedef</td><td>500 ücretli kullanıcı + breakeven</td></tr>
-          </table>
-        </div>
-
-        <!-- SLIDE 6: CLOSING -->
-        <div class="slide" id="slide-5">
-          <div class="slide-deco">
-            <div class="slide-deco-circle" style="width:500px;height:500px;background:#ffd700;top:-200px;left:50%;transform:translateX(-50%)"></div>
-          </div>
-          <div class="cta-big">Her Damla<br>Önemlidir.</div>
-          <div class="slide-headline"><span class="hl-gold">AquaSmart</span> ile<br>geleceği <span class="hl-green">birlikte inşa edelim</span></div>
-          <div class="contact-row">
-            <div class="contact-chip">📧 hello@aquasmart.ai</div>
-            <div class="contact-chip">🌐 aquasmart.ai</div>
-            <div class="contact-chip">📱 +90 555 000 00</div>
-          </div>
-          <div style="margin-top:16px">
-            <button style="background:linear-gradient(135deg,#d97706,#ffd700);color:#1a0a00;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:800;border:none;padding:14px 36px;border-radius:30px;cursor:pointer;box-shadow:0 6px 24px rgba(255,215,0,0.3);transition:all 0.2s" onclick="triggerApplause()">🎉 Sunumu Bitir!</button>
-          </div>
+        <div class="info-step">
+          <div class="step-icon">🏆</div>
+          <div class="step-text"><strong>Hedefe Ulaş:</strong> Jüriden <span style="color:#ffd700;font-weight:700;">en
+              az 170 puan</span> (Maks: 250) alarak sunumu
+            başarıyla tamamla ve modül şifresini kap!</div>
         </div>
       </div>
-    </div>
 
-    <!-- JURY PANEL -->
-    <div class="jury-panel">
-      <div class="jp-header">👨‍⚖️ Jüri Paneli</div>
-      <div class="jury-members">
-        <div class="juror"><div class="juror-avatar" style="background:rgba(255,215,0,0.15)">👩‍💼</div><div><div class="juror-name">Prof. Ayşe Kaya</div><div class="juror-role">Tarım Ekonomisti</div></div><div class="juror-score" id="j1score">—</div></div>
-        <div class="juror"><div class="juror-avatar" style="background:rgba(96,165,250,0.15)">👨‍💻</div><div><div class="juror-name">Emre Demir</div><div class="juror-role">Teknoloji Yatırımcısı</div></div><div class="juror-score" id="j2score">—</div></div>
-        <div class="juror"><div class="juror-avatar" style="background:rgba(134,239,172,0.15)">👩‍🔬</div><div><div class="juror-name">Dr. Fatma Öz</div><div class="juror-role">AI Araştırmacısı</div></div><div class="juror-score" id="j3score">—</div></div>
+      <div class="info-section">
+        <h3>MAARİF MODELİ KAZANIMLARI</h3>
+        <div class="badge-list">
+          <span class="badge-item">İletişim Becerileri</span>
+          <span class="badge-item">Kriz Yönetimi</span>
+          <span class="badge-item">İkna Kabiliyeti</span>
+          <span class="badge-item">Özgüven</span>
+        </div>
       </div>
 
-      <div class="questions-box">
-        <div class="q-title">❓ Jüri Soruları (Cevapla → Puan Kazan)</div>
-        <div id="questionsContainer"></div>
-      </div>
-
-      <div class="total-score-wrap">
-        <div class="ts-big" id="totalScore">0</div>
-        <div class="ts-lbl">/ 300 Puan</div>
-      </div>
+      <button class="modal-btn" onclick="closeModal('infoModal')">ANLADIM, SAHNEYE ÇIK</button>
     </div>
   </div>
-</div>
 
-<!-- Applause overlay -->
-<div class="applause" id="applauseEl"></div>
+  <div class="modal" id="successModal">
+    <div class="modal-card end-screen">
+      <div class="end-icon" style="animation:iconBounce 0.6s cubic-bezier(0.34,1.56,0.64,1) both;">🏆</div>
+      <div class="end-title">YATIRIM ONAYLANDI!</div>
+      <div class="end-desc">Harika bir performans! Jürinin zorlu sorularına profesyonelce cevap verdin ve projenin
+        potansiyelini kanıtladın. TOBBCup'a hazırsın.</div>
 
-<script>
-// ── SLIDES
-let currentSlide = 0;
-const totalSlides = 6;
-const TOTAL_TIME = 180; // 3 minutes
-let timeLeft = TOTAL_TIME;
-let timerRunning = false;
-let timerInterval;
+      <div class="secret-box">
+        <div class="secret-label">GİZLİ ŞİFRE KİLİDİ AÇILDI</div>
+        <div class="secret-code">tobb</div>
+      </div>
 
-// Build dots
-const dotsEl = document.getElementById('slideDots');
-for(let i=0;i<totalSlides;i++){
-  const d=document.createElement('div');
-  d.className='sdot'+(i===0?' active':'');
-  d.onclick=()=>goToSlide(i);
-  dotsEl.appendChild(d);
-}
+      <button class="modal-btn" onclick="location.reload()">TEKRAR SUNUM YAP</button>
+    </div>
+  </div>
 
-function goToSlide(n){
-  document.getElementById(`slide-${currentSlide}`).classList.remove('active');
-  document.querySelectorAll('.sdot')[currentSlide].classList.remove('active');
-  document.querySelectorAll('.sdot')[currentSlide].classList.add('done');
-  currentSlide=n;
-  document.getElementById(`slide-${currentSlide}`).classList.add('active');
-  document.querySelectorAll('.sdot')[currentSlide].classList.remove('done');
-  document.querySelectorAll('.sdot')[currentSlide].classList.add('active');
-  document.getElementById('slideCounter').textContent=`${currentSlide+1} / ${totalSlides}`;
-  document.getElementById('btnPrev').disabled = currentSlide===0;
-  document.getElementById('btnNext').disabled = currentSlide===totalSlides-1;
-  // Trigger jury question for this slide
-  maybeAskJuryQ(currentSlide);
-}
-function changeSlide(dir){ goToSlide(Math.max(0,Math.min(totalSlides-1,currentSlide+dir))); }
+  <div class="modal" id="failModal">
+    <div class="modal-card end-screen">
+      <div class="end-icon">📚</div>
+      <div class="end-title" style="color:#fca5a5;">SUNUM GELİŞTİRİLMELİ</div>
+      <div class="end-desc">Jüriyi ikna etmek için 170 puana ulaşman gerekiyordu. Sorulara daha stratejik ve
+        veriye dayalı cevaplar vermeye çalışmalısın.</div>
 
-// ── TIMER
-const circle = document.getElementById('timerCircle');
-const circ = 2 * Math.PI * 18;
-circle.style.strokeDasharray = circ;
+      <div class="fail-box">
+        <div style="font-size:14px; font-weight:700; color:#fca5a5; margin-bottom:5px;">Jüri Puanın</div>
+        <div class="fail-text"><span id="failScore">0</span> / 250</div>
+      </div>
 
-function updateTimer(){
-  const pct = timeLeft/TOTAL_TIME;
-  circle.style.strokeDashoffset = circ*(1-pct);
-  const m=Math.floor(timeLeft/60), s=timeLeft%60;
-  document.getElementById('timerText').textContent=`${m}:${s.toString().padStart(2,'0')}`;
-  circle.style.stroke = timeLeft>60?'#ffd700':timeLeft>30?'#ff8c00':'#f87171';
-  if(timeLeft<=0){clearInterval(timerInterval);timerRunning=false;document.getElementById('timerBtn').textContent='⏱ Süre Doldu';}
-  else timeLeft--;
-}
-function toggleTimer(){
-  if(!timerRunning){
-    timerRunning=true;
-    document.getElementById('timerBtn').textContent='⏸ Duraklat';
-    timerInterval=setInterval(updateTimer,1000);
-  } else {
-    clearInterval(timerInterval);
-    timerRunning=false;
-    document.getElementById('timerBtn').textContent='▶ Devam';
-  }
-}
+      <button class="modal-btn" onclick="location.reload()" style="background:#f87171;">PRATİK YAP VE TEKRAR
+        DENE</button>
+    </div>
+  </div>
 
-// ── JURY QUESTIONS
-let totalScore=0;
-let juryScores=[0,0,0];
-const askedSlides=new Set();
 
-const juryQuestions=[
-  {slide:1,juror:'Prof. Ayşe Kaya',jid:0,
-   q:'Küçük çiftçinin sensör kurma bütçesi genellikle yok. Bu engeli nasıl aşacaksınız?',
-   opts:['Sensörü biz ücretsiz kuruyoruz, abonelik modeliyle geri kazanıyoruz.',
-         'Devlet hibesi ile ücretsiz dağıtım planlıyoruz.',
-         'Sensörsüz, sadece hava verisi kullanıyoruz.',
-         'Çiftçi kooperatifleri ile ortak maliyet paylaşımı yapıyoruz.'],
-   correct:3,explanation:'Kooperatif modeli hem ölçeklenir hem sektöre güven verir.'},
-  {slide:2,juror:'Emre Demir',jid:1,
-   q:'Rakip uygulamalar var. Sizin farklılığınız nedir?',
-   opts:['Türkçe + offline çalışma + SMS desteği — akıllı telefonsuz çiftçiye ulaşırız.',
-         'Bizden başka rakip yok.',
-         'Fiyat rekabeti ile öne çıkacağız.',
-         'Sadece uygulamayı daha güzel tasarladık.'],
-   correct:0,explanation:'Türkçe+offline+SMS üçlüsü gerçek farklılaştırıcıdır.'},
-  {slide:3,juror:'Dr. Fatma Öz',jid:2,
-   q:'LSTM modelinizin doğruluğu %88. Bu yeterli mi?',
-   opts:['Yeterli. Sezgisel karardan %30 daha iyi.',
-         'Yeterli değil, daha fazla veri olmadan kullanamayız.',
-         'Yeterli. Rakiplerimiz %60 doğruluğa bile ulaşamıyor.',
-         'Model önemli değil, UX daha kritik.'],
-   correct:0,explanation:'Karşılaştırmalı değerlendirme en sağlıklı yanıt. Sezgisel karar baseline\'a göre büyük fark.'},
-  {slide:4,juror:'Prof. Ayşe Kaya',jid:0,
-   q:'18 ayda breakeven diyorsunuz. Hangi varsayıma dayanıyor?',
-   opts:['500 kullanıcı × 150₺/ay abonelik = 75.000₺/ay. Operasyonel maliyet 60.000₺/ay.',
-         'Yatırımcı geliri ile sürdüreceğiz.',
-         'Reklam geliri ile kâra geçeceğiz.',
-         'Satış başlamadan tahmin edemeyiz.'],
-   correct:0,explanation:'Sayısal projeksiyon jüriyi ikna eder. Rakamlara hakim olmak güven verir.'},
-  {slide:5,juror:'Emre Demir',jid:1,
-   q:'Orta Asya pazarına nasıl gireceksiniz?',
-   opts:['Önce Kazakistan — Türk Dünyası Tarım Fonu ortaklığı ile pilot.',
-         'Doğrudan satış ekibi kuracağız.',
-         'Orta Asya\'yı hedeflemiyoruz.',
-         'Uygulamamı çevireceğiz, yeter.'],
-   correct:0,explanation:'Stratejik ortaklık + yerel uyum en akılcı giriş stratejisidir.'},
-];
+  <script>
+    // ── FULLSCREEN & MODALS
+    function toggleFullScreen() {
+      const elem = document.documentElement;
+      const btn = document.getElementById('fsBtn');
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) elem.requestFullscreen();
+        btn.textContent = "🗗 KÜÇÜLT";
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        btn.textContent = "⛶ TAM EKRAN";
+      }
+    }
 
-const askedQIds=new Set();
-function maybeAskJuryQ(slideIdx){
-  const q=juryQuestions.find(q=>q.slide===slideIdx&&!askedQIds.has(q.slide));
-  if(q) addJuryQ(q);
-}
+    function openModal(id) { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
 
-function addJuryQ(qData){
-  askedQIds.add(qData.slide);
-  const container=document.getElementById('questionsContainer');
-  const div=document.createElement('div');
-  div.className='jury-q';
-  div.innerHTML=`
+    // ── SLIDES
+    let currentSlide = 0;
+    const totalSlides = 6;
+    const TOTAL_TIME = 180; // 3 minutes
+    let timeLeft = TOTAL_TIME;
+    let timerRunning = false;
+    let timerInterval;
+
+    // Build dots
+    const dotsEl = document.getElementById('slideDots');
+    for (let i = 0; i < totalSlides; i++) {
+      const d = document.createElement('div');
+      d.className = 'sdot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goToSlide(i);
+      dotsEl.appendChild(d);
+    }
+
+    function goToSlide(n) {
+      document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+      document.querySelectorAll('.sdot')[currentSlide].classList.remove('active');
+      document.querySelectorAll('.sdot')[currentSlide].classList.add('done');
+      currentSlide = n;
+      document.getElementById(`slide-${currentSlide}`).classList.add('active');
+      document.querySelectorAll('.sdot')[currentSlide].classList.remove('done');
+      document.querySelectorAll('.sdot')[currentSlide].classList.add('active');
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+      document.getElementById('btnPrev').disabled = currentSlide === 0;
+      document.getElementById('btnNext').disabled = currentSlide === totalSlides - 1;
+      // Trigger jury question for this slide
+      maybeAskJuryQ(currentSlide);
+    }
+    function changeSlide(dir) { goToSlide(Math.max(0, Math.min(totalSlides - 1, currentSlide + dir))); }
+
+    // ── TIMER
+    const circle = document.getElementById('timerCircle');
+    const circ = 2 * Math.PI * 18;
+    circle.style.strokeDasharray = circ;
+
+    function updateTimer() {
+      const pct = timeLeft / TOTAL_TIME;
+      circle.style.strokeDashoffset = circ * (1 - pct);
+      const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+      document.getElementById('timerText').textContent = `${m}:${s.toString().padStart(2, '0')}`;
+      circle.style.stroke = timeLeft > 60 ? '#ffd700' : timeLeft > 30 ? '#ff8c00' : '#f87171';
+      if (timeLeft <= 0) { clearInterval(timerInterval); timerRunning = false; document.getElementById('timerBtn').textContent = '⏱ Süre Doldu'; }
+      else timeLeft--;
+    }
+    function toggleTimer() {
+      if (!timerRunning) {
+        timerRunning = true;
+        document.getElementById('timerBtn').textContent = '⏸ Duraklat';
+        timerInterval = setInterval(updateTimer, 1000);
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timerBtn').textContent = '▶ Devam';
+      }
+    }
+
+    // ── JURY QUESTIONS
+    let totalScore = 0;
+    let juryScores = [0, 0, 0];
+    const askedSlides = new Set();
+
+    // 5 Soru x 50 Puan = Maksimum 250 Puan
+    const juryQuestions = [
+      {
+        slide: 1, juror: 'Prof. Ayşe Kaya', jid: 0,
+        q: 'Küçük çiftçinin sensör kurma bütçesi genellikle yok. Bu engeli nasıl aşacaksınız?',
+        opts: ['Sensörü biz ücretsiz kuruyoruz, abonelik modeliyle geri kazanıyoruz.',
+          'Devlet hibesi ile ücretsiz dağıtım planlıyoruz.',
+          'Sensörsüz, sadece hava verisi kullanıyoruz.',
+          'Çiftçi kooperatifleri ile ortak maliyet paylaşımı yapıyoruz.'],
+        correct: 3, explanation: 'Kooperatif modeli hem ölçeklenir hem sektöre güven verir.'
+      },
+      {
+        slide: 2, juror: 'Emre Demir', jid: 1,
+        q: 'Rakip uygulamalar var. Sizin farklılığınız nedir?',
+        opts: ['Türkçe + offline çalışma + SMS desteği — akıllı telefonsuz çiftçiye ulaşırız.',
+          'Bizden başka rakip yok.',
+          'Fiyat rekabeti ile öne çıkacağız.',
+          'Sadece uygulamayı daha güzel tasarladık.'],
+        correct: 0, explanation: 'Türkçe+offline+SMS üçlüsü gerçek farklılaştırıcıdır.'
+      },
+      {
+        slide: 3, juror: 'Dr. Fatma Öz', jid: 2,
+        q: 'LSTM modelinizin doğruluğu %88. Bu yeterli mi?',
+        opts: ['Yeterli. Sezgisel karardan %30 daha iyi.',
+          'Yeterli değil, daha fazla veri olmadan kullanamayız.',
+          'Yeterli. Rakiplerimiz %60 doğruluğa bile ulaşamıyor.',
+          'Model önemli değil, UX daha kritik.'],
+        correct: 0, explanation: 'Karşılaştırmalı değerlendirme en sağlıklı yanıt. Sezgisel karar baseline\'a göre büyük fark.'
+      },
+      {
+        slide: 4, juror: 'Prof. Ayşe Kaya', jid: 0,
+        q: '18 ayda breakeven diyorsunuz. Hangi varsayıma dayanıyor?',
+        opts: ['500 kullanıcı × 150₺/ay abonelik = 75.000₺/ay. Operasyonel maliyet 60.000₺/ay.',
+          'Yatırımcı geliri ile sürdüreceğiz.',
+          'Reklam geliri ile kâra geçeceğiz.',
+          'Satış başlamadan tahmin edemeyiz.'],
+        correct: 0, explanation: 'Sayısal projeksiyon jüriyi ikna eder. Rakamlara hakim olmak güven verir.'
+      },
+      {
+        slide: 5, juror: 'Emre Demir', jid: 1,
+        q: 'Orta Asya pazarına nasıl gireceksiniz?',
+        opts: ['Önce Kazakistan — Türk Dünyası Tarım Fonu ortaklığı ile pilot.',
+          'Doğrudan satış ekibi kuracağız.',
+          'Orta Asya\'yı hedeflemiyoruz.',
+          'Uygulamamı çevireceğiz, yeter.'],
+        correct: 0, explanation: 'Stratejik ortaklık + yerel uyum en akılcı giriş stratejisidir.'
+      },
+    ];
+
+    const askedQIds = new Set();
+    function maybeAskJuryQ(slideIdx) {
+      const q = juryQuestions.find(q => q.slide === slideIdx && !askedQIds.has(q.slide));
+      if (q) addJuryQ(q);
+    }
+
+    function addJuryQ(qData) {
+      askedQIds.add(qData.slide);
+      const container = document.getElementById('questionsContainer');
+      const div = document.createElement('div');
+      div.className = 'jury-q';
+      div.innerHTML = `
     <div class="jq-from">${qData.juror} soruyor:</div>
     <div class="jq-question">${qData.q}</div>
     <button class="jq-answer-btn" onclick="expandQ(this)">💬 Cevapla →</button>
     <div class="jq-answers" id="qa-${qData.slide}">
-      ${qData.opts.map((o,i)=>`<button class="jq-ans-opt" onclick="answerQ(${qData.slide},${i},${qData.correct},${qData.jid},'${qData.explanation.replace(/'/g,"\\'")}')">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      ${qData.opts.map((o, i) => `<button class="jq-ans-opt" onclick="answerQ(${qData.slide},${i},${qData.correct},${qData.jid},'${qData.explanation.replace(/'/g, "\\'")}')">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
     </div>`;
-  container.appendChild(div);
-  container.scrollTop=container.scrollHeight;
-}
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
 
-function expandQ(btn){
-  const answersEl=btn.nextElementSibling;
-  answersEl.style.display=answersEl.style.display==='flex'?'none':'flex';
-  btn.textContent=answersEl.style.display==='flex'?'❌ Kapat':'💬 Cevapla →';
-}
+    function expandQ(btn) {
+      const answersEl = btn.nextElementSibling;
+      answersEl.style.display = answersEl.style.display === 'flex' ? 'none' : 'flex';
+      btn.textContent = answersEl.style.display === 'flex' ? '❌ Kapat' : '💬 Cevapla →';
+    }
 
-function answerQ(slideId,chosen,correct,jid,explanation){
-  const container=document.getElementById(`qa-${slideId}`);
-  const btns=container.querySelectorAll('.jq-ans-opt');
-  btns.forEach((b,i)=>{
-    b.disabled=true;
-    if(i===correct) b.classList.add('correct');
-    else if(i===chosen&&chosen!==correct) b.classList.add('wrong');
-  });
-  const pts=chosen===correct?50:15;
-  totalScore+=pts;
-  juryScores[jid]+=pts;
-  document.getElementById('totalScore').textContent=totalScore;
-  document.getElementById(`j${jid+1}score`).textContent=juryScores[jid];
-  // Add explanation
-  const exp=document.createElement('div');
-  exp.style.cssText='padding:8px 10px;font-size:11px;color:rgba(240,240,245,0.6);line-height:1.4;background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.06)';
-  exp.textContent='💡 '+explanation;
-  container.appendChild(exp);
-}
+    function answerQ(slideId, chosen, correct, jid, explanation) {
+      const container = document.getElementById(`qa-${slideId}`);
+      const btns = container.querySelectorAll('.jq-ans-opt');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+        else if (i === chosen && chosen !== correct) b.classList.add('wrong');
+      });
+      const pts = chosen === correct ? 50 : 15;
+      totalScore += pts;
+      juryScores[jid] += pts;
+      document.getElementById('totalScore').textContent = totalScore;
+      document.getElementById(`j${jid + 1}score`).textContent = juryScores[jid];
 
-// ── APPLAUSE
-function triggerApplause(){
-  const el=document.getElementById('applauseEl');
-  el.style.display='block';
-  el.innerHTML='';
-  const colors=['#ffd700','#86efac','#60a5fa','#f9a8d4','#fd7f2c','white'];
-  for(let i=0;i<60;i++){
-    const p=document.createElement('div');
-    p.className='confetti-piece';
-    const color=colors[Math.floor(Math.random()*colors.length)];
-    p.style.cssText=`left:${Math.random()*100}%;top:${-10-Math.random()*20}px;background:${color};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
-    el.appendChild(p);
-  }
-  // Final score popup after confetti
-  setTimeout(()=>{
-    el.innerHTML=`
-      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);gap:16px;text-align:center">
-        <div style="font-size:72px;animation:iconBounce 0.6s cubic-bezier(0.34,1.56,0.64,1) both">🏆</div>
-        <div style="font-family:'Fraunces',serif;font-size:42px;font-weight:900;color:#ffd700">Sunum Tamamlandı!</div>
-        <div style="font-family:'Fraunces',serif;font-size:72px;font-weight:900;color:white">${totalScore}</div>
-        <div style="font-size:14px;color:rgba(240,240,245,0.6);letter-spacing:2px">/ 300 JÜRİ PUANI</div>
-        <div style="font-size:16px;color:#86efac;font-weight:700;max-width:400px;line-height:1.5">${getGrade(totalScore)}</div>
-        <button onclick="this.parentElement.parentElement.style.display='none'" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;padding:12px 30px;border-radius:30px;cursor:pointer;margin-top:8px">✕ Kapat</button>
-      </div>
-      <style>@keyframes iconBounce{from{transform:scale(0)rotate(-30deg)}to{transform:scale(1)rotate(0)}}</style>`;
-  },2500);
-}
+      // Add explanation
+      const exp = document.createElement('div');
+      exp.style.cssText = 'padding:8px 10px;font-size:11px;color:rgba(240,240,245,0.6);line-height:1.4;background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.06)';
+      exp.textContent = '💡 ' + explanation;
+      container.appendChild(exp);
+    }
 
-function getGrade(s){
-  if(s>=250) return '🥇 Olağanüstü sunum! Jüri çok etkilendi. Yatırım almaya hazırsın.';
-  if(s>=180) return '🥈 Çok iyi! Birkaç soruyu daha güçlü cevaplayabilirdin.';
-  if(s>=100) return '🥉 İyi başlangıç. Rakamları ve stratejini güçlendir.';
-  return '📚 Pratiğe devam. Her sunum seni daha iyi yapıyor!';
-}
+    // ── APPLAUSE & END GAME LOGIC
+    function triggerApplause() {
+      const el = document.getElementById('applauseEl');
+      el.style.display = 'block';
+      el.innerHTML = '';
+      const colors = ['#ffd700', '#86efac', '#60a5fa', '#f9a8d4', '#fd7f2c', 'white'];
 
-// Init
-document.getElementById('btnPrev').disabled = true;
-</script>
+      for (let i = 0; i < 60; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        p.style.cssText = `left:${Math.random() * 100}%;top:${-10 - Math.random() * 20}px;background:${color};width:${6 + Math.random() * 8}px;height:${6 + Math.random() * 8}px;animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * 0.5}s;border-radius:${Math.random() > 0.5 ? '50%' : '2px'}`;
+        el.appendChild(p);
+      }
+
+      // 2.5 Saniye sonra sonucu göster
+      setTimeout(() => {
+        el.style.display = 'none'; // Konfetiyi gizle
+        if (totalScore >= 170) {
+          openModal('successModal');
+        } else {
+          document.getElementById('failScore').textContent = totalScore;
+          openModal('failModal');
+        }
+      }, 2500);
+    }
+
+    // Init
+    document.getElementById('btnPrev').disabled = true;
+  </script>
 </body>
+
 </html>
